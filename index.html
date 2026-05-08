@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李鹏荣 · 个人作品集</title>
+    <!-- Tailwind CSS（CDN，适合单页快速交付） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              /* 品牌点缀色：低饱和蓝 #165DFF */
+              brand: {
+                DEFAULT: "#165DFF",
+                hover: "#0E4FD4",
+                soft: "rgba(22, 93, 255, 0.08)",
+              },
+            },
+            fontFamily: {
+              sans: [
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "PingFang SC",
+                "Microsoft YaHei",
+                "sans-serif",
+              ],
+            },
+            transitionDuration: { DEFAULT: "200ms" },
+          },
+        },
+      };
+    </script>
+    <!-- 轻量自定义动画（Hero 淡入），避免大包动画库 -->
+    <style>
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-hero {
+        opacity: 0;
+        animation: fade-in-up 0.75s ease-out forwards;
+      }
+      .animate-hero-delay-1 {
+        animation-delay: 0.12s;
+      }
+      .animate-hero-delay-2 {
+        animation-delay: 0.24s;
+      }
+      .animate-hero-delay-3 {
+        animation-delay: 0.36s;
+      }
+      .animate-hero-delay-4 {
+        animation-delay: 0.48s;
+      }
+      /* 导航栏：滚动态由 JS 切换 .header-scrolled */
+      #site-header {
+        transition: background-color 0.25s ease, border-color 0.25s ease,
+          box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-zinc-50 text-zinc-900 antialiased">
+    <!-- ========== 1. 顶部导航：滚动后半透明毛玻璃背景 ========== -->
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white/0"
+    >
+      <div
+        class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-4"
+      >
+        <!-- 左侧：Logo 占位 + 名字 -->
+        <a
+          href="#home"
+          class="group flex items-center gap-2.5 rounded-lg outline-none ring-brand/30 transition focus-visible:ring-2"
+        >
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-xs font-bold tracking-tight text-white transition group-hover:bg-brand"
+            aria-hidden="true"
+            >李</span
+          >
+          <span class="text-sm font-semibold tracking-tight text-zinc-900"
+            >李鹏荣</span
+          >
+        </a>
+
+        <!-- 桌面端导航链接 -->
+        <nav
+          class="hidden items-center gap-8 text-sm text-zinc-600 md:flex"
+          aria-label="主导航"
+        >
+          <a
+            href="#home"
+            class="rounded-lg px-1 py-0.5 outline-none transition hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40"
+            >首页</a
+          >
+          <a
+            href="#work"
+            class="rounded-lg px-1 py-0.5 outline-none transition hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40"
+            >作品</a
+          >
+          <a
+            href="#about"
+            class="rounded-lg px-1 py-0.5 outline-none transition hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40"
+            >关于</a
+          >
+          <a
+            href="#contact"
+            class="rounded-lg px-1 py-0.5 outline-none transition hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40"
+            >联系</a
+          >
+        </nav>
+
+        <!-- 手机端：汉堡按钮（轻量 JS 切换展开） -->
+        <button
+          type="button"
+          id="menu-toggle"
+          class="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 outline-none transition hover:border-zinc-300 hover:bg-zinc-50 md:hidden"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          aria-label="打开菜单"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              d="M5 7h14M5 12h14M5 17h14"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 手机端折叠菜单 -->
+      <div
+        id="mobile-nav"
+        class="hidden border-t border-zinc-200/80 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden"
+        hidden
+      >
+        <nav class="flex flex-col gap-1 text-sm" aria-label="移动端导航">
+          <a
+            href="#home"
+            class="mobile-nav-link rounded-lg px-3 py-2.5 text-zinc-700 transition hover:bg-brand-soft hover:text-brand"
+            >首页</a
+          >
+          <a
+            href="#work"
+            class="mobile-nav-link rounded-lg px-3 py-2.5 text-zinc-700 transition hover:bg-brand-soft hover:text-brand"
+            >作品</a
+          >
+          <a
+            href="#about"
+            class="mobile-nav-link rounded-lg px-3 py-2.5 text-zinc-700 transition hover:bg-brand-soft hover:text-brand"
+            >关于</a
+          >
+          <a
+            href="#contact"
+            class="mobile-nav-link rounded-lg px-3 py-2.5 text-zinc-700 transition hover:bg-brand-soft hover:text-brand"
+            >联系</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-[4.25rem] sm:pt-[4.5rem]">
+      <!-- ========== 2. Hero：头像 + 名字 + 职业 + slogan + 淡入动画 ========== -->
+      <section
+        id="home"
+        class="relative overflow-hidden border-b border-zinc-200/80 bg-white"
+        aria-labelledby="hero-title"
+      >
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-soft via-transparent to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div class="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+          <div class="flex flex-col items-center text-center">
+            <!-- 头像容器：全局 8px 圆角应用在方形容器上使用 rounded-lg -->
+            <div
+              class="animate-hero mb-8 overflow-hidden rounded-lg border border-zinc-200 shadow-sm"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=320&h=320&fit=crop&crop=faces"
+                alt="李鹏荣的个人头像"
+                width="144"
+                height="144"
+                class="h-32 w-32 object-cover grayscale sm:h-36 sm:w-36"
+              />
+            </div>
+            <h1
+              id="hero-title"
+              class="animate-hero animate-hero-delay-1 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl"
+            >
+              李鹏荣
+            </h1>
+            <p
+              class="animate-hero animate-hero-delay-2 mt-3 max-w-xl text-base text-zinc-600 sm:text-lg"
+            >
+              UI/UE 设计师
+            </p>
+            <p
+              class="animate-hero animate-hero-delay-3 mt-6 max-w-md text-sm leading-relaxed text-zinc-500 sm:text-[15px]"
+            >
+              专注用户体验设计，擅长产品界面与交互设计
+            </p>
+            <!-- Slogan -->
+            <p
+              class="animate-hero animate-hero-delay-4 mt-3 text-xs font-medium uppercase tracking-[0.2em] text-brand sm:text-[13px]"
+            >
+              Less noise, more clarity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. 作品展示区：悬停上浮 + 轻阴影 ========== -->
+      <section
+        id="work"
+        class="border-b border-zinc-200/80 bg-zinc-50"
+        aria-labelledby="work-heading"
+      >
+        <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+          <header class="mb-10 max-w-xl sm:mb-12">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              Selected Work
+            </p>
+            <h2
+              id="work-heading"
+              class="mt-2 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl"
+            >
+              精选作品
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-500">
+              三个方向：大模型应用、企业后台与品牌官网的界面与交互实践。
+            </p>
+          </header>
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <li>
+              <article
+                class="group flex h-full flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+              >
+                <div class="aspect-[4/3] overflow-hidden bg-zinc-100">
+                  <img
+                    src="https://picsum.photos/seed/portfolio-a/800/600"
+                    alt=""
+                    width="800"
+                    height="600"
+                    class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col gap-2 p-5">
+                  <h3 class="text-[15px] font-semibold text-zinc-900">
+                    大模型APP重设计
+                  </h3>
+                  <p class="text-sm leading-relaxed text-zinc-500">
+                    对话与任务流重组，降低认知负担，让复杂能力更易上手。
+                  </p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article
+                class="group flex h-full flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+              >
+                <div class="aspect-[4/3] overflow-hidden bg-zinc-100">
+                  <img
+                    src="https://picsum.photos/seed/portfolio-b/800/600"
+                    alt=""
+                    width="800"
+                    height="600"
+                    class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col gap-2 p-5">
+                  <h3 class="text-[15px] font-semibold text-zinc-900">
+                    企业后台系统
+                  </h3>
+                  <p class="text-sm leading-relaxed text-zinc-500">
+                    信息密度与可操作性的平衡，表格、筛选与表单状态清晰可追溯。
+                  </p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article
+                class="group flex h-full flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+              >
+                <div class="aspect-[4/3] overflow-hidden bg-zinc-100">
+                  <img
+                    src="https://picsum.photos/seed/portfolio-c/800/600"
+                    alt=""
+                    width="800"
+                    height="600"
+                    class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col gap-2 p-5">
+                  <h3 class="text-[15px] font-semibold text-zinc-900">
+                    品牌官网
+                  </h3>
+                  <p class="text-sm leading-relaxed text-zinc-500">
+                    叙事与栅格统一品牌调性，兼顾首屏转化与内容可读性。
+                  </p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========== 4. 关于 + 技能：图标 + 文字，清爽栅格 ========== -->
+      <section
+        id="about"
+        class="border-b border-zinc-200/80 bg-white"
+        aria-labelledby="about-heading"
+      >
+        <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+          <header class="mb-10 max-w-xl sm:mb-12">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              About
+            </p>
+            <h2
+              id="about-heading"
+              class="mt-2 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl"
+            >
+              关于我
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-500">
+              我相信好的设计是「看得见的秩序」：层级清楚、行为可预期、视觉不抢戏。以下是我日常交付中最常依赖的能力。
+            </p>
+          </header>
+
+          <!-- 技能卡片：内联 SVG 图标，无额外请求 -->
+          <ul
+            class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <li
+              class="flex gap-3 rounded-lg border border-zinc-200 bg-zinc-50/80 p-4 transition hover:border-zinc-300"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-zinc-200"
+                aria-hidden="true"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-zinc-900">
+                  UI 设计
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-500">
+                  组件化界面、排版与暗黑/浅色主题的统一呈现。
+                </p>
+              </div>
+            </li>
+            <li
+              class="flex gap-3 rounded-lg border border-zinc-200 bg-zinc-50/80 p-4 transition hover:border-zinc-300"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-zinc-200"
+                aria-hidden="true"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-zinc-900">
+                  交互原型
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-500">
+                  低保真梳理流程，高保真校对状态与边界情况。
+                </p>
+              </div>
+            </li>
+            <li
+              class="flex gap-3 rounded-lg border border-zinc-200 bg-zinc-50/80 p-4 transition hover:border-zinc-300"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-zinc-200"
+                aria-hidden="true"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M8 17h8"/></svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-zinc-900">
+                  前端落地
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-500">
+                  熟悉 HTML/CSS 与设计稿还原，和设计协作成本低。
+                </p>
+              </div>
+            </li>
+            <li
+              class="flex gap-3 rounded-lg border border-zinc-200 bg-zinc-50/80 p-4 transition hover:border-zinc-300"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-zinc-200"
+                aria-hidden="true"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h10m-10 4h6m-6 8h10a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-4z"/></svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-zinc-900">
+                  设计系统
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-500">
+                  Token、组件规范与文档化，便于团队规模化复用。
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== 5. 页脚：联系、社交媒体、版权 ========== -->
+    <footer
+      id="contact"
+      class="border-t border-zinc-200/80 bg-zinc-950 text-zinc-300"
+      aria-labelledby="footer-contact-heading"
+    >
+      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
+        <div
+          class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between"
+        >
+          <div>
+            <h2 id="footer-contact-heading" class="sr-only">联系与合作</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              Contact
+            </p>
+            <p class="mt-2 text-sm text-zinc-400">
+              合作或全职机会欢迎来信，我会在 48 小时内回复。
+            </p>
+            <!-- 扁平化按钮：细边框 + hover 轻描品牌色 -->
+            <a
+              href="mailto:hello@example.com"
+              class="mt-5 inline-flex items-center justify-center rounded-lg border border-zinc-600 bg-transparent px-4 py-2.5 text-sm font-medium text-white outline-none ring-brand/40 transition hover:border-brand hover:bg-brand-soft hover:text-white focus-visible:ring-2"
+            >
+              hello@example.com
+            </a>
+          </div>
+          <!-- 社交媒体：替换为你的真实链接 -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Social
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li>
+                <a
+                  href="https://dribbble.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex rounded-lg px-3 py-2 text-sm text-zinc-400 outline-none ring-brand/40 transition hover:bg-white/10 hover:text-white focus-visible:ring-2"
+                  >Dribbble</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.behance.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex rounded-lg px-3 py-2 text-sm text-zinc-400 outline-none ring-brand/40 transition hover:bg-white/10 hover:text-white focus-visible:ring-2"
+                  >Behance</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex rounded-lg px-3 py-2 text-sm text-zinc-400 outline-none ring-brand/40 transition hover:bg-white/10 hover:text-white focus-visible:ring-2"
+                  >GitHub</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="mt-12 flex flex-col gap-2 border-t border-zinc-800 pt-8 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p>
+            © <span id="year"></span>
+            <span translate="no">李鹏荣</span> · 保留所有权利。
+          </p>
+          <p>Minimal portfolio · Built with HTML &amp; Tailwind</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 极简脚本：滚动导航样式 + 汉堡菜单 + 年份 -->
+    <script>
+      (function () {
+        var header = document.getElementById("site-header");
+        var toggle = document.getElementById("menu-toggle");
+        var panel = document.getElementById("mobile-nav");
+        var mq = window.matchMedia("(min-width: 768px)");
+
+        function setHeaderScrolled() {
+          var y = window.scrollY || window.pageYOffset;
+          if (y > 8) {
+            header.classList.add(
+              "border-zinc-200/70",
+              "bg-white/75",
+              "shadow-sm",
+              "backdrop-blur-md"
+            );
+            header.classList.remove("border-transparent", "bg-white/0");
+          } else {
+            header.classList.remove(
+              "border-zinc-200/70",
+              "bg-white/75",
+              "shadow-sm",
+              "backdrop-blur-md"
+            );
+            header.classList.add("border-transparent", "bg-white/0");
+          }
+        }
+
+        function closeMobileMenu() {
+          panel.classList.add("hidden");
+          panel.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "打开菜单");
+        }
+
+        function openMobileMenu() {
+          panel.classList.remove("hidden");
+          panel.hidden = false;
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.setAttribute("aria-label", "关闭菜单");
+        }
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            setHeaderScrolled();
+          },
+          { passive: true }
+        );
+        setHeaderScrolled();
+
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") === "true";
+          if (open) closeMobileMenu();
+          else openMobileMenu();
+        });
+
+        panel.querySelectorAll(".mobile-nav-link").forEach(function (a) {
+          a.addEventListener("click", function () {
+            if (!mq.matches) closeMobileMenu();
+          });
+        });
+
+        mq.addEventListener("change", function (e) {
+          if (e.matches) closeMobileMenu();
+        });
+
+        document.getElementById("year").textContent =
+          new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
